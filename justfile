@@ -43,7 +43,8 @@ unit:
 
 [group('tests')]
 integration:
-    TESTING=true uv run pytest tests/integration
+    TESTING=true SESSKEY="test-sesskey" \
+        uv run pytest tests/integration
 
 [group('tests')]
 e2e:

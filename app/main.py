@@ -17,7 +17,8 @@ from routes.static import static_app
 
 app = FastHTML(
     before=rate_limiter,
-    exception_handlers=exception_handlers
+    exception_handlers=exception_handlers,
+    secret_key=config.SESSKEY
 )
 
 home_app.to_app(app)

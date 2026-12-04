@@ -8,6 +8,11 @@ load_dotenv()
 DEBUG = os.getenv("DEBUG", 'false').lower() == "true"
 TESTING = os.getenv("TESTING", 'false').lower() == "true"
 
+# Session key
+# This is required to sign a browser cookie, and is required in FastHTML applications.
+SESSKEY = os.getenv("SESSKEY")
+assert SESSKEY, "A session key is required to sign cookies. Set one in your .env."
+
 # Application settings
 APP_NAME = os.getenv("APP_NAME", "uv-fasthtml")
 APP_DESCRIPTION = os.getenv("APP_DESCRIPTION", "A FastHTML template")
