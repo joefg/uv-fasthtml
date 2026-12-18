@@ -3,7 +3,6 @@ from tortoise.contrib.starlette import RegisterTortoise
 
 import config
 
-@asynccontextmanager
 async def db_lifespan(app):
     async with RegisterTortoise(
         app=app,

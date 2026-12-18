@@ -51,14 +51,14 @@ def link_headers(headers):
     )
 
 
-def page_content(title, content, links=None, session=None):
+async def page_content(title, content, links=None, session=None):
     links_li = links or []
     drop_links = []
 
-    if is_admin(session):
+    if await is_admin(session):
         drop_links = [A("Admin", href="/admin")]
     if is_authenticated(session):
-        user = get_current_user(session)
+        user = await get_current_user(session)
         if user: links_li.append(user_dropdown(user.gh_login, links=drop_links))
     else:
         links_li.append(A("Login", href="/auth/login"))

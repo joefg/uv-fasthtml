@@ -18,10 +18,10 @@ def logout_user(session) -> None:
     session.pop("csrf", None)
 
 
-def get_current_user(session) -> Optional[users_model.User]:
+async def get_current_user(session) -> Optional[users_model.User]:
     user_id = session.get("user_id")
     if user_id:
-        user = users_model.get_user_by_id(user_id)
+        user = await users_model.get_user_by_id(user_id)
         if not user: logout_user(session)
         else: return user
     else: return None
@@ -45,16 +45,16 @@ def is_same_origin(request) -> bool:
     )
 
 
-def is_active(session) -> bool:
+async def is_active(session) -> bool:
     if not is_authenticated(session): return False
-    user = users_model.get_user_by_id(session["user_id"])
+    user = await users_model.get_user_by_id(session["user_id"])
     if not user: return False
     return bool(user.is_active)
 
 
-def is_admin(session) -> bool:
+async def is_admin(session) -> bool:
     if not is_authenticated(session): return False
-    user = users_model.get_user_by_id(session["user_id"])
+    user = await users_model.get_user_by_id(session["user_id"])
     if not user: return False
     return bool(user.is_admin)
 
@@ -91,7 +91,7 @@ def require_admin(func):
     async def wrapper(request, session, *args, **kwargs):
         if not is_authenticated(session):
             raise HTTPException(status_code=404)
-        if not is_admin(session):
+        if not await is_admin(session):
             raise HTTPException(status_code=401)
         return await func(request, session, *args, **kwargs)
     return wrapper

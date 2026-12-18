@@ -34,7 +34,7 @@ async def login(request, session):
     login_forms = [
         github.auth.login_button(request),
     ]
-    return page(
+    return await page(
         config.APP_NAME,
         login_page(login_forms),
         links=None,
@@ -48,27 +48,26 @@ async def oauth_redirect(code: str, request, session):
     user_info = github.auth.client.retr_info(code, redirect)
     user_id = user_info[github.auth.client.id_key]
 
-    user = get_user_by_id(user_id)
+    user = await get_user_by_id(user_id)
     if not user:
-        register_user(user_info)
-        user = get_user_by_id(user_id)
+        new_user = await register_user(user_info)
         tasks = BackgroundTasks()
-        tasks.add_task(alert_new_signup, username=user.gh_login)
+        tasks.add_task(alert_new_signup, username=new_user.gh_login)
         auth.utils.login_user(session, user_id)
         return RedirectResponse("/", status_code=303, background=tasks)
     else:
         if not bool(user.is_active):
-            return page(
+            return await page(
                 config.APP_NAME,
                 account_deactivated_page(),
                 links=None,
                 session=session
             )
         else:
-            authenticate_user(user_id)
+            await authenticate_user(user_id)
             auth.utils.login_user(session, user_id)
-            update_user(user_info)
-            update_last_login(user_id)
+            await update_user(user_info)
+            await update_last_login(user_id)
     return RedirectResponse("/", status_code=303)
 
 
