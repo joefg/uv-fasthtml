@@ -9,6 +9,7 @@ dependencies = [
     "python-dotenv>=1.1.1",
     "python-fasthtml>=0.12.21",
     "sqlmodel>=0.0.37",
+    "tortoise-orm>=1.1.9",
 ]
 
 [tool.pytest.ini_options]
