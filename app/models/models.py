@@ -1,28 +1,24 @@
 from datetime import datetime
 
-from sqlmodel import Field, SQLModel
+from tortoise import fields
+from tortoise.models import Model
+
+class User(Model):
+    id            = fields.IntField(primary_key=True)
+    is_active     = fields.BooleanField()
+    is_admin      = fields.BooleanField()
+    gh_login      = fields.CharField(max_length=64)
+    gh_node_id    = fields.CharField(max_length=64)
+    gh_avatar_url = fields.CharField(max_length=64)
+    gh_type       = fields.CharField(max_length=64)
+    gh_created_at = fields.DateTimeField(auto_now_add=True)
+    creation_date = fields.DateTimeField(auto_now_add=True)
+    last_login    = fields.DateTimeField(auto_now_add=True)
 
 
-class User(SQLModel, table=True):
-    __table_args__ = {"extend_existing": True}
-
-    id: int = Field(default=None, primary_key=True)
-    is_active: bool
-    is_admin: bool
-    gh_login: str
-    gh_node_id: str
-    gh_avatar_url: str
-    gh_type: str
-    gh_created_at: datetime
-    creation_date: datetime | None = Field(default=datetime.now())
-    last_login: datetime | None = Field(default=datetime.now())
-
-
-class UserNote(SQLModel, table=True):
-    __table_args__ = {"extend_existing": True}
-
-    id: int = Field(default=None, primary_key=True)
-    user_id: int
-    note_added_by: int = Field(default=None, foreign_key="user.id")
-    note: str
-    created_at: datetime | None = Field(default=datetime.now())
+class UserNote(Model):
+    id            = fields.IntField(primary_key=True)
+    user_id       = fields.IntField()
+    note_added_by = fields.IntField(default=None, foreign_key="user.id")
+    note          = fields.CharField(max_length=140)
+    created_at    = fields.DateTimeField(auto_now_add=True)
