@@ -35,7 +35,7 @@ TORTOISE_ORM = {
     },
     "apps": {
         "models" : {
-            "models": ["app.models.models"],
+            "models": ["models.models"],
             "default_connection": "default",
             "migrations": "app.migrations"
         }
