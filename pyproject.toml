@@ -5,10 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "alembic>=1.18.4",
     "python-dotenv>=1.1.1",
     "python-fasthtml>=0.12.21",
-    "sqlmodel>=0.0.37",
     "tortoise-orm>=1.1.9",
 ]
 
