@@ -3,29 +3,8 @@ import tempfile
 from datetime import datetime
 
 import pytest
-from sqlmodel import Session, create_engine
 
 from app.models.models import User, UserNote
-
-
-@pytest.fixture
-def test_engine():
-    with tempfile.TemporaryDirectory() as tmpdir:
-        db_path = os.path.join(tmpdir, "test.db")
-        engine = create_engine(f"sqlite:///{db_path}", echo=False)
-
-        with engine.begin() as conn:
-            User.__table__.create(conn, checkfirst=True)
-            UserNote.__table__.create(conn, checkfirst=True)
-        yield engine
-        engine.dispose()
-
-
-@pytest.fixture
-def test_session(test_engine):
-    with Session(test_engine) as session:
-        yield session
-        session.rollback()
 
 
 @pytest.fixture
@@ -42,7 +21,7 @@ def sample_user_data():
 
 @pytest.fixture
 def sample_user(sample_user_data, test_session):
-    user = User(
+    user = User.construct(
         id=sample_user_data["id"],
         is_active=True,
         is_admin=False,
@@ -52,7 +31,4 @@ def sample_user(sample_user_data, test_session):
         gh_type=sample_user_data["type"],
         gh_created_at=sample_user_data["created_at"],
     )
-    test_session.add(user)
-    test_session.commit()
-    test_session.refresh(user)
     return user

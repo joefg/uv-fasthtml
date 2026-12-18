@@ -9,7 +9,7 @@ _default:
 # Fetches dependencies and runs migrations.
 restore:
     uv sync
-    uv run alembic upgrade head
+    uv run tortoise migrate
 
 # Serves, backgrounding.
 serve:
@@ -26,9 +26,9 @@ stop:
 dev:
     uv run app/main.py
 
-# Runs alembic
-alembic *CMD:
-    uv run alembic {{CMD}}
+# Runs tortoise
+tortoise *CMD:
+    uv run tortoise {{CMD}}
 
 # Lints codebase
 lint:
