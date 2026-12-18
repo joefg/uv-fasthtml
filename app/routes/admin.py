@@ -116,6 +116,6 @@ async def deactivate_user(request, session, id: int):
     if session["user_id"] == id: raise HTTPException(status_code=400)
     else:
         await users_model.set_user_active(user.id, False)
-        user = await sers_model.get_user_by_id(user.id)
+        user = await users_model.get_user_by_id(user.id)
         updated_notes = await user_notes_model.get_user_notes(id)
     return user_card(user, updated_notes)

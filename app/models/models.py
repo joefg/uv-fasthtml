@@ -13,7 +13,7 @@ class User(Model):
     gh_type       = fields.CharField(max_length=64)
     gh_created_at = fields.DateTimeField(auto_now_add=True)
     creation_date = fields.DateTimeField(auto_now_add=True)
-    last_login    = fields.DateTimeField(auto_now=True)
+    last_login    = fields.DateTimeField()
 
 
 class UserNote(Model):
