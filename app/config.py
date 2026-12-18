@@ -1,8 +1,16 @@
 import os
+from pathlib import Path
+import sys
 
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# Application directory path shunt
+# This ensures that wherever this program is ran, app/
+# is in the sys path.
+APP_DIR = Path(__file__).resolve().parent
+if str(APP_DIR) not in sys.path: sys.path.insert(0, str(APP_DIR))
 
 # Debug settings
 DEBUG = os.getenv("DEBUG", 'false').lower() == "true"
@@ -35,7 +43,7 @@ TORTOISE_ORM = {
     },
     "apps": {
         "models" : {
-            "models": ["app.models.models"],
+            "models": ["models.models"],
             "default_connection": "default",
             "migrations": "app.migrations"
         }
