@@ -27,6 +27,7 @@ async def register_user(gh_user_info: dict) -> User:
         gh_avatar_url=gh_user_info["avatar_url"],
         gh_type=gh_user_info["type"],
         gh_created_at=created_at,
+        last_login=datetime.now()
     )
     return new_user
 
