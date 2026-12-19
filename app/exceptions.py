@@ -7,20 +7,20 @@ import config
 from components.page import page_content as page
 
 
-def _error_page(session, header, text):
+async def _error_page(session, header, text):
     error = Container(H2(header), P(text), A("Go home", href="/"))
-    return page(config.APP_NAME, error, session=session)
+    return await page(config.APP_NAME, error, session=session)
 
 
-def forbidden(request, exception):
-    return _error_page(
+async def forbidden(request, exception):
+    return await _error_page(
         request.session,
         "403: Forbidden",
         "Permissions insufficient to access resource.",
     )
 
 
-def internal_error(request, exception):
+async def internal_error(request, exception):
     tasks = BackgroundTasks()
     import traceback
     msg = (
@@ -30,21 +30,21 @@ def internal_error(request, exception):
         "```"
     )
     tasks.add_task(tg_alert, msg=msg)
-    return _error_page(
+    return await _error_page(
         request.session, "500: Internal Error", "Oops, something went wrong."
     ), tasks
 
 
-def not_found(request, exception):
-    return _error_page(
+async def not_found(request, exception):
+    return await _error_page(
         request.session,
         "404: Page Not Found",
         f"Sorry, the page '{request.url.path}' doesn't exist.",
     )
 
 
-def unauthorised(request, exception):
-    return _error_page(
+async def unauthorised(request, exception):
+    return await _error_page(
         request.session,
         "401: Unauthorised",
         "Sorry, you are not allowed to access this resource.",

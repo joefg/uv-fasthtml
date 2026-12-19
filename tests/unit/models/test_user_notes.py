@@ -1,17 +1,10 @@
 from datetime import datetime
 
 import pytest
-from sqlmodel import Session
 
 from app.models import user_notes as user_notes_model
 from app.models.models import User
 
-
-def make_session_factory(test_engine):
-    def _factory():
-        return Session(test_engine)
-
-    return _factory
 
 
 @pytest.fixture
@@ -32,14 +25,12 @@ def user_with_id(test_session):
     return user
 
 
-def test_get_user_notes_empty(user_with_id, test_engine):
-    factory = make_session_factory(test_engine)
+def test_get_user_notes_empty(user_with_id):
     results = user_notes_model.get_user_notes(11111, session_factory=factory)
     assert results == []
 
 
-def test_add_and_get_user_note(user_with_id, test_engine):
-    factory = make_session_factory(test_engine)
+def test_add_and_get_user_note(user_with_id):
     user_notes_model.add_user_note(
         user_id=11111,
         added_by_id=11111,
@@ -52,8 +43,7 @@ def test_add_and_get_user_note(user_with_id, test_engine):
     assert results[0].user_id == 11111
 
 
-def test_get_user_notes_multiple(user_with_id, test_engine):
-    factory = make_session_factory(test_engine)
+def test_get_user_notes_multiple(user_with_id):
     user_notes_model.add_user_note(11111, 11111, "First note", session_factory=factory)
     user_notes_model.add_user_note(11111, 11111, "Second note", session_factory=factory)
     user_notes_model.add_user_note(11111, 11111, "Third note", session_factory=factory)
@@ -61,8 +51,7 @@ def test_get_user_notes_multiple(user_with_id, test_engine):
     assert len(results) == 3
 
 
-def test_notes_ordered_by_created_at_desc(user_with_id, test_engine):
-    factory = make_session_factory(test_engine)
+def test_notes_ordered_by_created_at_desc(user_with_id):
     user_notes_model.add_user_note(11111, 11111, "First", session_factory=factory)
     user_notes_model.add_user_note(11111, 11111, "Second", session_factory=factory)
     user_notes_model.add_user_note(11111, 11111, "Third", session_factory=factory)
@@ -85,7 +74,6 @@ def test_get_notes_for_different_users(user_with_id, test_session):
     )
     test_session.add(other_user)
     test_session.commit()
-    factory = make_session_factory(test_session.get_bind())
     user_notes_model.add_user_note(
         11111, 11111, "User 11111 note", session_factory=factory
     )

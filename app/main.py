@@ -6,6 +6,7 @@ import uvicorn
 from alert import telegram as tg_alert
 from beforeware import rate_limiter
 import config
+from database import db_lifespan
 from exceptions import handlers as exception_handlers
 
 from routes.admin import admin_app
@@ -18,7 +19,8 @@ from routes.static import static_app
 app = FastHTML(
     before=rate_limiter,
     exception_handlers=exception_handlers,
-    secret_key=config.SESSKEY
+    secret_key=config.SESSKEY,
+    lifespan=db_lifespan
 )
 
 home_app.to_app(app)
